@@ -6,7 +6,7 @@
   home = {
     inherit username;
     homeDirectory = "/home/${username}";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   programs.home-manager.enable = true;
