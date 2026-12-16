@@ -86,31 +86,13 @@
     # This repository, pinned to the branch it was distilled from. Also supplies
     # nixpkgs (via `follows`), overlays, and packages -- see the `overlays` /
     # `packages` outputs above.
-    nixfigs = {
-      url = "git+ssh://git@github.com/shymega/nixfigs.git?ref=refactor/mk-v";
-
-      inputs.git-hooks.follows = "git-hooks";
-      inputs.home-manager.follows = "home-manager";
-      inputs.sops-nix.follows = "sops-nix";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-    };
+    nixfigs.url = "git+ssh://git@github.com/shymega/nixfigs.git?ref=refactor/mk-v";
+    # Everything else comes from nixfigs too, so it stays the single source
+    # of truth for these pins.
     nixpkgs.follows = "nixfigs/nixpkgs";
-
-    home-manager = {
-      url = "github:nix-community/home-manager?ref=release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    home-manager.follows = "nixfigs/home-manager";
+    sops-nix.follows = "nixfigs/sops-nix";
+    git-hooks.follows = "nixfigs/git-hooks";
+    treefmt-nix.follows = "nixfigs/treefmt-nix";
   };
 }
